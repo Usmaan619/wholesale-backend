@@ -1,0 +1,76 @@
+# ======================
+# Node.js
+# ======================
+node_modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ======================
+# Environment variables
+# ======================
+.env
+.env.*
+!.env.example
+
+# ======================
+# Build outputs
+# ======================
+dist/
+build/
+.out/
+.next/
+coverage/
+
+# ======================
+# Logs
+# ======================
+logs/
+*.log
+
+# ======================
+# OS files
+# ======================
+.DS_Store
+Thumbs.db
+
+# ======================
+# IDE / Editor
+# ======================
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# ======================
+# TypeScript
+# ======================
+*.tsbuildinfo
+
+# ======================
+# React / Vite / Next
+# ======================
+.vite/
+.eslintcache
+
+# ======================
+# Cache folders
+# ======================
+.cache/
+.tmp/
+temp/
+
+# ======================
+# Database
+# ======================
+*.sqlite
+*.sqlite3
+
+# ======================
+# Misc
+# ======================
+*.tgz
+*.bak
