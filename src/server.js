@@ -1,9 +1,12 @@
 import dotenv from "dotenv";
 dotenv.config();
-
 import app from "./app.js";
 import connectDB from "./config/db.js";
-import Category from "./models/Category.js";
+import Units from "./models/Units.js";
+// import Category from "./models/Category.js";
+// import RetailCategory from "./models/RetailCategory.js";
+// import retailsProduct from "./models/retailsProduct.js";
+// import { retailPriceList } from "../retailPriceList.js";
 // import Product from "./models/Product.js";
 // import { productData } from "../product-rlj.js";
 
@@ -71,11 +74,11 @@ connectDB();
 //   { name: "RLJ PRODUCTS", note: "TRANSPORTATION + GST EXTRA" },
 //   { name: "HOME MADE AACHAR", note: "TRANSPORTATION + GST EXTRA" },
 // ];
-// async function seedCategories() {
+// async function seedRetailCategories() {
 //   try {
 //     /* 🔁 Prevent duplicates */
 //     for (const cat of categories) {
-//       await Category.updateOne(
+//       await RetailCategory.updateOne(
 //         { name: cat.name },
 //         { $setOnInsert: cat },
 //         { upsert: true },
@@ -90,7 +93,71 @@ connectDB();
 //   }
 // }
 
-// seedCategories();
+// seedRetailCategories();
+
+// async function uploadRetailProducts() {
+//   try {
+//     let inserted = 0;
+//     let skipped = 0;
+
+//     for (const item of retailPriceList.retailProduct) {
+//       const payload = {
+//         category: item.category?.trim(),
+//         name: item.name?.trim(),
+//         unit: item.unit?.trim(),
+//         purchasePrice: Number(item.purchasePrice) || 0,
+//         gstPercent: Number(item.gstPercent) || 0,
+//         retailPrice: Number(item.retailPrice) || 0,
+//         status: item.status || "active",
+//       };
+
+//       // 🔴 Name mandatory
+//       if (!payload.name) {
+//         skipped++;
+//         continue;
+//       }
+
+//       // 🔁 Duplicate check (unique name)
+//       const exists = await retailsProduct.findOne({ name: payload.name });
+//       if (exists) {
+//         skipped++;
+//         continue;
+//       }
+
+//       await retailsProduct.create(payload);
+//       inserted++;
+//     }
+
+//     console.log("🎉 UPLOAD COMPLETED");
+//     console.log("✅ Inserted:", inserted);
+//     console.log("⏭️ Skipped:", skipped);
+
+//     process.exit(0);
+//   } catch (error) {
+//     console.error("❌ Upload Error:", error.message);
+//     process.exit(1);
+//   }
+// }
+
+// uploadRetailProducts();
+
+// const units = ["KG", "PCS", "BTL", "GM", "LTR", "PKT"];
+
+// const seedUnits = async () => {
+//   try {
+//     const data = units.map((u) => ({ name: u }));
+
+//     await Units.insertMany(data, { ordered: false });
+
+//     console.log("✅ Units seeded successfully");
+//     process.exit();
+//   } catch (error) {
+//     console.error("❌ Seeding error", error);
+//     process.exit(1);
+//   }
+// };
+
+// seedUnits();
 
 const PORT = process.env.PORT || 8080;
 app.listen(PORT, () => {

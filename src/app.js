@@ -3,10 +3,12 @@ import cors from "cors";
 import morgan from "morgan";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
-
 import authRoutes from "./routes/auth.routes.js";
 import productRoutes from "./routes/product.routes.js";
 import categoryRoutes from "./routes/category.routes.js";
+import retailProductRoutes from "./routes/retailProduct.routes.js";
+import retailCategoryRoutes from "./routes/retailcategory.routes.js";
+import unitsRoutes from "./routes/unit.routes.js";
 
 const app = express();
 
@@ -62,6 +64,12 @@ if (process.env.NODE_ENV !== "production") {
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/categories", categoryRoutes);
+
+// retail product routes
+app.use("/api/retail-products", retailProductRoutes);
+app.use("/api/retail-categories", retailCategoryRoutes);
+
+app.use("/api/units", unitsRoutes);
 
 app.get("/", (req, res) => {
   res.send("🚀 API Running");
