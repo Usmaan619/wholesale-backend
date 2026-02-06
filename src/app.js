@@ -25,8 +25,8 @@ app.use(
 
 // Rate Limiter – prevent abuse / DDOS
 const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // 100 requests per IP
+  windowMs: 2 * 60 * 1000, // 2 minutes
+  max: 500, // 500 requests per IP
   standardHeaders: true,
   legacyHeaders: false,
   message: {
