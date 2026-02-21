@@ -9,6 +9,9 @@ const RetailProductSchema = new mongoose.Schema(
       trim: true,
       index: true,
     },
+    certificationName: {
+      type: String,
+    },
     name: {
       type: String,
       required: [false, "Name is required"],

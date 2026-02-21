@@ -12,13 +12,21 @@ export const createProduct = async (req, res) => {
       wholesalePrices,
       retailPrice,
       status = "active",
+      certificationName,
     } = req.body;
 
     // Basic validation
-    if (!category || !name || !unit || !purchasePrice || !wholesalePrices) {
+    if (
+      !category ||
+      !name ||
+      !unit ||
+      !purchasePrice ||
+      !wholesalePrices ||
+      !certificationName
+    ) {
       return res.status(400).json({
         message:
-          "Category, name, unit, purchasePrice, and wholesalePrices are required",
+          "Category, name, unit, purchasePrice, wholesalePrices, and certificationName are required",
       });
     }
 
