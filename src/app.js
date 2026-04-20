@@ -11,7 +11,7 @@ import retailCategoryRoutes from "./routes/retailcategory.routes.js";
 import unitsRoutes from "./routes/unit.routes.js";
 
 const app = express();
-
+app.set("trust proxy", true);
 /* =====================
    SECURITY MIDDLEWARES
 ===================== */
